@@ -106,7 +106,12 @@ h2{font-size:clamp(1.9rem,4vw,2.8rem);text-transform:uppercase;font-weight:900;m
 .tab:hover{filter:brightness(1.15)}
 .panel{background:var(--ticket);color:var(--ink);padding:2rem;border-radius:0 6px 6px 6px;box-shadow:0 14px 30px rgba(0,0,0,.45);
   font-family:Georgia,serif}
-.panel[hidden]{display:none}
+.panel{display:none}
+.course{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+label.tab{display:inline-block;user-select:none}
+#r1:checked~#p1,#r2:checked~#p2,#r3:checked~#p3,#r4:checked~#p4,#r5:checked~#p5{display:block;animation:slip .4s ease}
+#r1:checked~.tablist label[for=r1],#r2:checked~.tablist label[for=r2],#r3:checked~.tablist label[for=r3],#r4:checked~.tablist label[for=r4],#r5:checked~.tablist label[for=r5]{background:var(--ticket);color:var(--ink);box-shadow:inset 0 4px 0 var(--red)}
+#r1:focus-visible~.tablist label[for=r1],#r2:focus-visible~.tablist label[for=r2],#r3:focus-visible~.tablist label[for=r3],#r4:focus-visible~.tablist label[for=r4],#r5:focus-visible~.tablist label[for=r5]{outline:3px solid var(--heat);outline-offset:2px}
 .panel h3{font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;font-size:1.3rem;margin-bottom:.4rem}
 .panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
 .panel h4{font-family:"Courier New",monospace;text-transform:uppercase;font-size:.85rem;color:var(--red);border-bottom:1px dashed #aaa;margin-bottom:.5rem;padding-bottom:.25rem}
@@ -148,6 +153,50 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
   nav ul{display:none}
   .ticket{width:31%;font-size:.7rem}
 }
+
+/* ===== Motion ===== */
+.ticket{animation:swing 3.2s ease-in-out infinite}
+.ticket:nth-child(1){--r:-3deg}.ticket:nth-child(2){--r:2deg;animation-delay:.6s}.ticket:nth-child(3){--r:-1deg;animation-delay:1.2s}
+@keyframes swing{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -1.4))}}
+.ticket .t{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.ticket li.done::before{display:inline-block;animation:pop 2.4s ease-in-out infinite}
+@keyframes pop{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.5)}}
+.hero-inner>div:first-child>*{opacity:0;transform:translateY(24px);animation:rise .8s ease forwards}
+.hero-inner>div:first-child>*:nth-child(2){animation-delay:.15s}.hero-inner>div:first-child>*:nth-child(3){animation-delay:.3s}.hero-inner>div:first-child>*:nth-child(4){animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
+.tickets .ticket{opacity:0;animation:drop .7s cubic-bezier(.3,1.6,.5,1) forwards,swing 3.2s ease-in-out .9s infinite}
+.tickets .ticket:nth-child(2){animation-delay:.25s,1.15s}.tickets .ticket:nth-child(3){animation-delay:.5s,1.4s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(var(--r))}to{opacity:1;transform:rotate(var(--r))}}
+.hero h1 span{background:linear-gradient(90deg,#ffb347,#ff5a4f,#ffd27a,#ffb347);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flame 4s linear infinite}
+@keyframes flame{to{background-position:300% 0}}
+.flames{position:absolute;left:0;right:0;bottom:26px;height:40px;display:flex;justify-content:center;gap:6px;pointer-events:none;opacity:.85}
+.flames i{width:16px;height:34px;border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at bottom,#fff3b0,#ffb347 40%,#ff5a4f 75%,transparent 80%);transform-origin:bottom center;animation:fl .5s ease-in-out infinite alternate}
+.flames i:nth-child(odd){animation-duration:.4s}.flames i:nth-child(3n){animation-duration:.65s}
+@keyframes fl{from{transform:scaleY(.7) scaleX(1.1)}to{transform:scaleY(1.15) scaleX(.9) translateY(-3px)}}
+.btn{transition:transform .2s,box-shadow .2s,filter .2s}
+.btn-red{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 #8f1c17,0 0 0 0 rgba(215,50,43,.6)}50%{box-shadow:0 4px 0 #8f1c17,0 0 0 12px rgba(215,50,43,0)}}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.station{transition:transform .25s,box-shadow .25s}
+.station:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:inset 0 1px 0 #fff,0 18px 30px rgba(0,0,0,.45)}
+.station:hover .ic{animation:shake .4s ease-in-out 2}
+.station:hover .ic svg{stroke:#ff5a4f}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.panel:not([hidden]){animation:slip .4s ease}
+@keyframes slip{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tab{transition:background .2s,transform .2s}.tab:hover{transform:translateY(-2px)}
+.heat.h3{animation:sizzle 1.6s ease-in-out infinite}
+@keyframes sizzle{50%{box-shadow:0 0 12px #ff3b30}}
+.item{transition:padding-left .25s,background .25s}.item:hover{padding-left:.6rem;background:rgba(255,179,71,.07)}
+.check label{transition:transform .2s}.check label:hover{transform:translateX(4px)}
+.check input:checked+*,.check label:has(input:checked){text-decoration:line-through;color:#2f9e5b}
+.check.all{animation:ding .6s ease}
+@keyframes ding{30%{transform:scale(1.04)}60%{transform:scale(.98)}}
+.rule{transition:transform .25s,border-color .25s}.rule:hover{transform:translateY(-5px);border-color:var(--heat)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal,.hero-inner>div:first-child>*,.tickets .ticket{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -189,6 +238,7 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
     </div>
   </div>
   <div class="counter steel" aria-hidden="true"></div>
+  <div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="steam" style="left:18%" aria-hidden="true"></div>
   <div class="steam" style="left:22%;animation-delay:1.3s" aria-hidden="true"></div>
   <div class="steam" style="left:78%;animation-delay:.7s" aria-hidden="true"></div>
@@ -239,12 +289,17 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
     <span class="label">The Recipe</span>
     <h2>From ticket to table</h2>
     <p class="sub">Click a course to see how each step of a feature is cooked.</p>
-    <div class="tablist" role="tablist" aria-label="Recipe steps">
-      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">1 · Mise en place</button>
-      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2 · Fire</button>
-      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3 · Taste</button>
-      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">4 · Plate</button>
-      <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">5 · Service</button>
+    <input class="course" type="radio" name="course" id="r1" checked="" aria-label="1 · Mise en place">
+    <input class="course" type="radio" name="course" id="r2" aria-label="2 · Fire">
+    <input class="course" type="radio" name="course" id="r3" aria-label="3 · Taste">
+    <input class="course" type="radio" name="course" id="r4" aria-label="4 · Plate">
+    <input class="course" type="radio" name="course" id="r5" aria-label="5 · Service">
+    <div class="tablist" aria-label="Recipe steps">
+      <label class="tab" id="t1" for="r1">1 · Mise en place</label>
+      <label class="tab" id="t2" for="r2">2 · Fire</label>
+      <label class="tab" id="t3" for="r3">3 · Taste</label>
+      <label class="tab" id="t4" for="r4">4 · Plate</label>
+      <label class="tab" id="t5" for="r5">5 · Service</label>
     </div>
     <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
       <h3>Mise en place — everything in its place</h3>
@@ -254,7 +309,7 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
         <div><h4>AI preps</h4><ul><li>Turns notes into user stories</li><li>Lists edge cases and questions</li><li>Breaks work into small tickets</li></ul></div>
       </div>
     </div>
-    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden="">
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
       <h3>Fire — the cooking</h3>
       <p>The ticket is called and the line starts cooking. AI handles the repetitive heat; humans handle the tricky sauces.</p>
       <div class="grid">
@@ -262,7 +317,7 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
         <div><h4>AI cooks</h4><ul><li>Drafts functions and screens</li><li>Writes boilerplate and wiring</li><li>Suggests refactors</li></ul></div>
       </div>
     </div>
-    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden="">
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
       <h3>Taste — check before it leaves</h3>
       <p>Every good chef tastes. Every line of AI code is reviewed and tested by a person.</p>
       <div class="grid">
@@ -270,7 +325,7 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
         <div><h4>AI helps</h4><ul><li>Generates unit tests</li><li>Flags likely bugs and risky code</li><li>Explains unclear parts</li></ul></div>
       </div>
     </div>
-    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden="">
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0">
       <h3>Plate — make it presentable</h3>
       <p>Presentation matters. Clean code, docs and a tidy release make the dish ready for the guest.</p>
       <div class="grid">
@@ -278,7 +333,7 @@ footer b{text-transform:uppercase;letter-spacing:.1em}
         <div><h4>AI helps</h4><ul><li>Writes docs and release notes</li><li>Formats and cleans code</li><li>Prepares changelogs</li></ul></div>
       </div>
     </div>
-    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden="">
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0">
       <h3>Service — out to the dining room</h3>
       <p>The dish goes out, and the kitchen listens to the guests. Feedback becomes the next ticket.</p>
       <div class="grid">
@@ -363,6 +418,19 @@ tabs.forEach((t,i)=>{
     if(e.key==='ArrowLeft')select(tabs[(i-1+tabs.length)%tabs.length]);
   });
 });
+
+// Reveal on scroll
+const rv=document.querySelectorAll('.station,.board,.check,.rule,.tablist,h2,.sub');
+if('IntersectionObserver' in window){
+  rv.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%6)*0.08+'s';});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+  rv.forEach(el=>io.observe(el));
+}
+// Checklist: little ding when a card is complete
+document.querySelectorAll('.check').forEach(c=>c.addEventListener('change',()=>{
+  const all=[...c.querySelectorAll('input')].every(x=>x.checked);
+  c.classList.remove('all');void c.offsetWidth;if(all)c.classList.add('all');
+}));
 </script>
 
 </body></html>
