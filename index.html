@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Software Kitchen</title>
+<style>
+:root{--bg:#1c1410;--card:#2a1f19;--accent:#ff8a3d;--accent2:#ffd166;--text:#f5ece4;--muted:#c9b8a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent2)}
+header{padding:5rem 1.5rem 4rem;text-align:center;background:radial-gradient(circle at top,#4a2a17,var(--bg) 70%)}
+header .emoji{font-size:3.5rem}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:.5rem 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{max-width:680px;margin:0 auto 1.5rem;color:var(--muted);font-size:1.15rem}
+nav{position:sticky;top:0;background:rgba(28,20,16,.92);backdrop-filter:blur(6px);display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem;z-index:5;border-bottom:1px solid #3a2b22}
+nav a{text-decoration:none;color:var(--text);font-weight:600}
+nav a:hover,nav a:focus{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#1c1410;padding:.8rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none}
+section{max-width:1050px;margin:0 auto;padding:4rem 1.5rem}
+h2{font-size:2rem;margin-bottom:1rem;color:var(--accent2)}
+.lead{color:var(--muted);margin-bottom:2rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid #3a2b22;border-radius:16px;padding:1.4rem}
+.card .icon{font-size:2rem}
+.card h3{margin:.4rem 0;color:var(--accent)}
+.steps{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.steps button{background:var(--card);color:var(--text);border:1px solid #4a3528;border-radius:999px;padding:.6rem 1.1rem;font-size:1rem;cursor:pointer}
+.steps button[aria-selected="true"],.steps button:hover,.steps button:focus{background:var(--accent);color:#1c1410;outline:none}
+#stepDetail{min-height:150px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:.9rem;text-align:left;border-bottom:1px solid #3a2b22}
+th{background:#3a2b22;color:var(--accent2)}
+details{background:var(--card);border:1px solid #3a2b22;border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:.6rem;color:var(--muted)}
+footer{text-align:center;padding:2.5rem 1rem;color:var(--muted);border-top:1px solid #3a2b22}
+</style>
+</head>
+<body>
+<header>
+<div class="emoji" aria-hidden="true">👩‍🍳🤖</div>
+<h1>AI Software Kitchen</h1>
+<p>Not an assembly line, but a kitchen. Humans are the head chefs, AI agents are the sous-chefs, and every piece of software is cooked to order, tasted and refined before it is served.</p>
+<a class="btn" href="#menu">See how it's cooked</a>
+</header>
+<nav aria-label="Sections">
+<a href="#why">Why a kitchen</a><a href="#brigade">The brigade</a><a href="#menu">The recipe</a><a href="#compare">Kitchen vs factory</a><a href="#faq">FAQ</a>
+</nav>
+
+<section id="why">
+<h2>Why a kitchen, not a factory?</h2>
+<p class="lead">A factory stamps out identical copies. A kitchen creates dishes for real people, adapts to taste, and relies on skill, judgment and constant tasting. Building software with AI works the same way.</p>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true">🍽️</div><h3>Made to order</h3><p>Every product starts from what the customer actually wants, not from a fixed mould.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">👅</div><h3>Taste as you go</h3><p>Tests, reviews and feedback happen at every step, not only at the end of the line.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🧑‍🍳</div><h3>Craft and judgment</h3><p>AI speeds up the prep, but people decide the flavour, quality and what goes on the plate.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🔁</div><h3>Recipes evolve</h3><p>Good recipes are written down, shared and improved with every service.</p></div>
+</div>
+</section>
+
+<section id="brigade">
+<h2>The kitchen brigade</h2>
+<p class="lead">Like a classic restaurant kitchen, everyone has a station.</p>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true">👨‍🍳</div><h3>Head chef (human)</h3><p>Sets the vision, approves the menu and has the final say on every dish.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🤖</div><h3>Sous-chef agents</h3><p>AI agents that plan, write code and coordinate the stations.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🔪</div><h3>Line cooks</h3><p>Specialised AI helpers for front end, back end, data and documentation.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🧪</div><h3>Tasters</h3><p>Automated tests, security checks and human reviewers who keep quality high.</p></div>
+</div>
+</section>
+
+<section id="menu">
+<h2>The recipe: from order to plate</h2>
+<p class="lead">Choose a step to see what happens in the kitchen.</p>
+<div class="steps" role="tablist" aria-label="Kitchen steps">
+<button role="tab" aria-selected="true" data-i="0">1. Take the order</button>
+<button role="tab" aria-selected="false" data-i="1">2. Mise en place</button>
+<button role="tab" aria-selected="false" data-i="2">3. Cook</button>
+<button role="tab" aria-selected="false" data-i="3">4. Taste</button>
+<button role="tab" aria-selected="false" data-i="4">5. Plate &amp; serve</button>
+<button role="tab" aria-selected="false" data-i="5">6. Feedback</button>
+</div>
+<div class="card" id="stepDetail" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section id="compare">
+<h2>Kitchen vs factory</h2>
+<table>
+<thead><tr><th>Aspect</th><th>Software Factory</th><th>Software Kitchen</th></tr></thead>
+<tbody>
+<tr><td>Output</td><td>Identical, mass-produced</td><td>Tailored to each customer</td></tr>
+<tr><td>Role of people</td><td>Operate the machines</td><td>Lead, taste and decide</td></tr>
+<tr><td>Quality</td><td>Checked at the end of the line</td><td>Tasted at every step</td></tr>
+<tr><td>Change</td><td>Retooling is slow and costly</td><td>Adjust the recipe on the fly</td></tr>
+<tr><td>Feel</td><td>Efficient but rigid</td><td>Fast, creative and human</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary>Does AI replace the chefs?</summary><p>No. AI handles prep and repetitive work so people can focus on taste, design and decisions.</p></details>
+<details><summary>Is it only for big teams?</summary><p>No. A single developer with a few AI helpers can run a small, busy kitchen.</p></details>
+<details><summary>How is quality kept?</summary><p>Through constant tasting: automated tests, code review and real user feedback at every step.</p></details>
+<details><summary>What are the "recipes"?</summary><p>Reusable prompts, templates, coding standards and workflows that the whole kitchen shares and improves.</p></details>
+</section>
+
+<footer>🍳 AI Software Kitchen — software cooked with care.</footer>
+
+<script>
+const steps=[
+["🧾 Take the order","Talk with the customer, understand their needs and write clear requirements: the order ticket for the kitchen."],
+["🥕 Mise en place","AI sous-chefs break the order into tasks, gather the ingredients (libraries, data, designs) and plan each station."],
+["🔥 Cook","Line-cook agents write the code in parallel while the head chef steers the direction and makes the key calls."],
+["👅 Taste","Automated tests, security scans and human review check every component. Anything off goes back on the stove."],
+["🍽️ Plate & serve","The finished product is packaged, deployed and presented to users, looking as good as it works."],
+["💬 Feedback","Users tell the kitchen what they loved and what to change. The recipes are updated for the next service."]
+];
+const btns=document.querySelectorAll('.steps button');
+const detail=document.getElementById('stepDetail');
+function show(i){btns.forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));detail.innerHTML='<h3>'+steps[i][0]+'</h3><p>'+steps[i][1]+'</p>';}
+btns.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+show(0);
+</script>
+
+</body></html>
