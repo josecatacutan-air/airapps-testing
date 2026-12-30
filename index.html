@@ -1,126 +1,368 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Software Kitchen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Software Kitchen — Order Up!</title>
 <style>
-:root{--bg:#1c1410;--card:#2a1f19;--accent:#ff8a3d;--accent2:#ffd166;--text:#f5ece4;--muted:#c9b8a8}
+:root{
+  --steel1:#d9dde1;--steel2:#aab1b8;--steel3:#7c858e;--steelDark:#2b3036;--steelDarker:#1b1f23;
+  --ticket:#fffdf5;--ink:#1d1d1d;--red:#d7322b;--heat:#ffb347;--green:#2f9e5b;--blue:#2f6fd6;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:var(--accent2)}
-header{padding:5rem 1.5rem 4rem;text-align:center;background:radial-gradient(circle at top,#4a2a17,var(--bg) 70%)}
-header .emoji{font-size:3.5rem}
-h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:.5rem 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{max-width:680px;margin:0 auto 1.5rem;color:var(--muted);font-size:1.15rem}
-nav{position:sticky;top:0;background:rgba(28,20,16,.92);backdrop-filter:blur(6px);display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem;z-index:5;border-bottom:1px solid #3a2b22}
-nav a{text-decoration:none;color:var(--text);font-weight:600}
-nav a:hover,nav a:focus{color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:#1c1410;padding:.8rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none}
-section{max-width:1050px;margin:0 auto;padding:4rem 1.5rem}
-h2{font-size:2rem;margin-bottom:1rem;color:var(--accent2)}
-.lead{color:var(--muted);margin-bottom:2rem;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
-.card{background:var(--card);border:1px solid #3a2b22;border-radius:16px;padding:1.4rem}
-.card .icon{font-size:2rem}
-.card h3{margin:.4rem 0;color:var(--accent)}
-.steps{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
-.steps button{background:var(--card);color:var(--text);border:1px solid #4a3528;border-radius:999px;padding:.6rem 1.1rem;font-size:1rem;cursor:pointer}
-.steps button[aria-selected="true"],.steps button:hover,.steps button:focus{background:var(--accent);color:#1c1410;outline:none}
-#stepDetail{min-height:150px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{padding:.9rem;text-align:left;border-bottom:1px solid #3a2b22}
-th{background:#3a2b22;color:var(--accent2)}
-details{background:var(--card);border:1px solid #3a2b22;border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem}
-summary{cursor:pointer;font-weight:600}
-details p{margin-top:.6rem;color:var(--muted)}
-footer{text-align:center;padding:2.5rem 1rem;color:var(--muted);border-top:1px solid #3a2b22}
+body{font-family:"Helvetica Neue",Arial,sans-serif;color:#eef1f4;background:var(--steelDarker);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+
+/* Brushed steel */
+.steel{background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.04) 1px 3px),
+  linear-gradient(180deg,#e8ebee,#b9c0c7 55%,#9aa2aa);color:var(--ink)}
+.steel-dark{background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.08) 1px 3px),
+  linear-gradient(180deg,#3a4047,#23272c)}
+.rivets{position:relative}
+.rivets::before,.rivets::after{content:"";position:absolute;top:10px;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,#8a929a 60%,#555);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.rivets::before{left:10px}.rivets::after{right:10px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 1.5rem;border-bottom:3px solid #111;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.logo{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;display:flex;gap:.5rem;align-items:center}
+.logo svg{width:28px;height:28px}
+nav ul{list-style:none;display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:.45rem .8rem;border-radius:4px}
+nav a:hover{background:rgba(0,0,0,.12)}
+
+/* Hero: the pass */
+.hero{position:relative;padding:4rem 1.5rem 0;overflow:hidden}
+.hood{max-width:1100px;margin:0 auto;height:34px;border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,#5b636b,#2f343a);box-shadow:inset 0 -4px 0 #111}
+.lamps{max-width:1100px;margin:0 auto;display:flex;justify-content:space-around}
+.lamp{width:70px;height:26px;background:linear-gradient(#444,#222);border-radius:0 0 40px 40px;position:relative}
+.lamp::after{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);width:220px;height:260px;
+  background:radial-gradient(ellipse at top,rgba(255,170,60,.38),transparent 70%);pointer-events:none;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.7}}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;padding:2.5rem 0 3rem}
+.neon{display:inline-block;font-weight:900;font-size:.85rem;letter-spacing:.3em;color:#ff5a4f;
+  border:2px solid #ff5a4f;padding:.35rem .9rem;border-radius:4px;text-shadow:0 0 8px #ff3b30;box-shadow:0 0 14px rgba(255,59,48,.5),inset 0 0 8px rgba(255,59,48,.4);
+  animation:flick 4s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}97%{opacity:.5}}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.02;font-weight:900;text-transform:uppercase;margin:1rem 0;letter-spacing:-.01em}
+.hero h1 span{color:var(--heat)}
+.hero p.lead{font-size:1.12rem;color:#c9d0d6;max-width:34rem}
+.btns{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;padding:.85rem 1.3rem;border-radius:4px;
+  cursor:pointer;text-decoration:none;border:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 4px 0 #8f1c17}
+.btn-red:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1c17}
+.btn-steel{color:var(--ink)}
+
+/* ticket rail */
+.rail-wrap{position:relative}
+.rail{height:16px;border-radius:8px;background:linear-gradient(180deg,#f2f4f6,#8d959d);box-shadow:0 3px 6px rgba(0,0,0,.6)}
+.tickets{display:flex;gap:.8rem;justify-content:center;margin-top:-6px}
+.ticket{background:var(--ticket);color:var(--ink);font-family:"Courier New",monospace;font-size:.8rem;width:165px;padding:1rem .8rem 1.3rem;
+  box-shadow:0 8px 16px rgba(0,0,0,.45);transform-origin:top center;position:relative;
+  clip-path:polygon(0 0,100% 0,100% 96%,92% 100%,84% 96%,76% 100%,68% 96%,60% 100%,52% 96%,44% 100%,36% 96%,28% 100%,20% 96%,12% 100%,4% 96%,0 100%)}
+.ticket:nth-child(1){transform:rotate(-3deg)}.ticket:nth-child(2){transform:rotate(2deg);margin-top:10px}.ticket:nth-child(3){transform:rotate(-1deg)}
+.ticket b{display:block;border-bottom:1px dashed #999;padding-bottom:.3rem;margin-bottom:.4rem;font-size:.85rem}
+.ticket .t{color:var(--red);font-weight:bold}
+.ticket ul{list-style:none}
+.ticket li::before{content:"□ "}
+.ticket li.done::before{content:"■ ";color:var(--green)}
+.counter{height:26px;max-width:1100px;margin:0 auto;border-radius:0 0 4px 4px;box-shadow:0 10px 20px rgba(0,0,0,.6)}
+
+/* Steam */
+.steam{position:absolute;bottom:20px;width:14px;height:60px;border-radius:50%;background:rgba(255,255,255,.18);filter:blur(6px);animation:steam 4s infinite ease-out}
+@keyframes steam{0%{transform:translateY(0) scaleX(1);opacity:0}20%{opacity:.8}100%{transform:translateY(-120px) scaleX(2.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Sections */
+section{padding:5rem 1.5rem}
+.wrap{max-width:1100px;margin:0 auto}
+.label{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.2em;padding:.3rem .7rem;text-transform:uppercase;border-radius:2px}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);text-transform:uppercase;font-weight:900;margin:.8rem 0 .6rem;line-height:1.05}
+.sub{color:#b9c1c8;max-width:44rem;margin-bottom:2.5rem}
+.steel .sub{color:#3d434a}
+
+/* Stations */
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.station{border-radius:6px;padding:2.2rem 1.4rem 1.4rem;border:1px solid #6f777f;box-shadow:inset 0 1px 0 #fff,0 10px 20px rgba(0,0,0,.35)}
+.station .head{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem}
+.station .ic{width:44px;height:44px;border-radius:50%;background:var(--steelDark);display:grid;place-items:center;flex:none}
+.station .ic svg{width:24px;height:24px;fill:none;stroke:var(--heat);stroke-width:2}
+.station h3{text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
+.station small{display:block;font-weight:800;color:var(--red);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.station p{font-size:.93rem;color:#2c3136}
+.station .ai{margin-top:.9rem;font-size:.82rem;background:rgba(0,0,0,.08);border-left:4px solid var(--blue);padding:.5rem .7rem;color:#1f2a38}
+
+/* Tabs: brigade line */
+.tablist{display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:3px solid #111;margin-bottom:0}
+.tab{font:inherit;cursor:pointer;border:none;padding:.8rem 1.1rem;border-radius:6px 6px 0 0;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;
+  background:#3a4047;color:#cfd5da}
+.tab[aria-selected="true"]{background:var(--ticket);color:var(--ink);box-shadow:inset 0 4px 0 var(--red)}
+.tab:hover{filter:brightness(1.15)}
+.panel{background:var(--ticket);color:var(--ink);padding:2rem;border-radius:0 6px 6px 6px;box-shadow:0 14px 30px rgba(0,0,0,.45);
+  font-family:Georgia,serif}
+.panel[hidden]{display:none}
+.panel h3{font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;font-size:1.3rem;margin-bottom:.4rem}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
+.panel h4{font-family:"Courier New",monospace;text-transform:uppercase;font-size:.85rem;color:var(--red);border-bottom:1px dashed #aaa;margin-bottom:.5rem;padding-bottom:.25rem}
+.panel ul{padding-left:1.1rem}
+.panel li{margin:.25rem 0}
+
+/* Menu board */
+.board{border-radius:8px;padding:2.5rem;border:10px solid #2a2a2a;background:#151719;box-shadow:inset 0 0 40px rgba(0,0,0,.8),0 16px 30px rgba(0,0,0,.5)}
+.board h3{font-family:"Courier New",monospace;color:var(--heat);text-transform:uppercase;letter-spacing:.2em;font-size:.95rem;margin:1.4rem 0 .6rem}
+.board h3:first-child{margin-top:0}
+.item{display:flex;align-items:baseline;gap:.5rem;padding:.45rem 0;font-family:"Courier New",monospace}
+.item .n{font-weight:bold;color:#fff}
+.item .dots{flex:1;border-bottom:2px dotted #555}
+.heat{font-size:.75rem;font-weight:bold;padding:.15rem .5rem;border-radius:3px;white-space:nowrap}
+.h3{background:var(--red);color:#fff}.h2{background:var(--heat);color:#222}.h1{background:#4a5560;color:#fff}
+.item small{display:block;color:#9aa3ab;font-size:.8rem;margin-top:.1rem}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;font-size:.8rem;color:#bbb}
+
+/* Expo checklist */
+.expo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.check{background:var(--ticket);color:var(--ink);border-radius:4px;padding:1.3rem 1.4rem;border-top:8px solid var(--green);box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.check h3{text-transform:uppercase;font-size:1rem;margin-bottom:.4rem}
+.check label{display:flex;gap:.5rem;align-items:flex-start;font-size:.92rem;margin:.35rem 0;cursor:pointer}
+.check input{margin-top:.25rem;accent-color:var(--green);width:16px;height:16px}
+
+/* Kitchen rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;counter-reset:r}
+.rule{padding:1.3rem;border-radius:4px;background:#2a2f35;border:1px solid #444;position:relative}
+.rule::before{counter-increment:r;content:counter(r,decimal-leading-zero);font-weight:900;font-size:2rem;color:var(--heat);display:block;line-height:1}
+.rule h3{text-transform:uppercase;font-size:.95rem;margin:.5rem 0 .3rem}
+.rule p{font-size:.88rem;color:#b9c1c8}
+
+footer{text-align:center;padding:2.5rem 1rem;font-size:.85rem;border-top:3px solid #111}
+footer b{text-transform:uppercase;letter-spacing:.1em}
+
+@media(max-width:820px){
+  .hero-inner{grid-template-columns:1fr}
+  .panel .grid{grid-template-columns:1fr}
+  nav ul{display:none}
+  .ticket{width:31%;font-size:.7rem}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="emoji" aria-hidden="true">👩‍🍳🤖</div>
-<h1>AI Software Kitchen</h1>
-<p>Not an assembly line, but a kitchen. Humans are the head chefs, AI agents are the sous-chefs, and every piece of software is cooked to order, tasted and refined before it is served.</p>
-<a class="btn" href="#menu">See how it's cooked</a>
-</header>
-<nav aria-label="Sections">
-<a href="#why">Why a kitchen</a><a href="#brigade">The brigade</a><a href="#menu">The recipe</a><a href="#compare">Kitchen vs factory</a><a href="#faq">FAQ</a>
+
+<nav class="steel" aria-label="Main">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13a4 4 0 0 1 1-7.9A5 5 0 0 1 16.5 4 4 4 0 0 1 18 13v6H6z" fill="#fff" stroke="#222" stroke-width="1.5"></path><path d="M6 16h12" stroke="#222" stroke-width="1.5"></path></svg>
+    AI Software Kitchen
+  </div>
+  <ul>
+    <li><a href="#line">The Line</a></li>
+    <li><a href="#recipe">Recipe</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#expo">Expo</a></li>
+    <li><a href="#rules">House Rules</a></li>
+  </ul>
 </nav>
 
-<section id="why">
-<h2>Why a kitchen, not a factory?</h2>
-<p class="lead">A factory stamps out identical copies. A kitchen creates dishes for real people, adapts to taste, and relies on skill, judgment and constant tasting. Building software with AI works the same way.</p>
-<div class="grid">
-<div class="card"><div class="icon" aria-hidden="true">🍽️</div><h3>Made to order</h3><p>Every product starts from what the customer actually wants, not from a fixed mould.</p></div>
-<div class="card"><div class="icon" aria-hidden="true">👅</div><h3>Taste as you go</h3><p>Tests, reviews and feedback happen at every step, not only at the end of the line.</p></div>
-<div class="card"><div class="icon" aria-hidden="true">🧑‍🍳</div><h3>Craft and judgment</h3><p>AI speeds up the prep, but people decide the flavour, quality and what goes on the plate.</p></div>
-<div class="card"><div class="icon" aria-hidden="true">🔁</div><h3>Recipes evolve</h3><p>Good recipes are written down, shared and improved with every service.</p></div>
-</div>
+<header class="hero steel-dark">
+  <div class="hood" aria-hidden="true"></div>
+  <div class="lamps" aria-hidden="true"><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div></div>
+  <div class="hero-inner">
+    <div>
+      <span class="neon">Order up!</span>
+      <h1>Software, cooked to order by <span>chefs + AI</span></h1>
+      <p class="lead">A pro kitchen runs on stations, tickets and a head chef who tastes everything before it leaves the pass. The AI Software Kitchen builds software the same way: AI line cooks do the heavy prep, humans own the recipe and the final taste.</p>
+      <div class="btns">
+        <a class="btn btn-red" href="#line">Walk the line</a>
+        <a class="btn btn-steel steel" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="rail-wrap" aria-label="Tickets on the rail">
+      <div class="rail" aria-hidden="true"></div>
+      <div class="tickets">
+        <div class="ticket"><b>#041 · TABLE 7</b><span class="t">FIRE NOW</span><ul><li class="done">Login page</li><li class="done">Unit tests</li><li>Review</li></ul></div>
+        <div class="ticket"><b>#042 · TABLE 2</b><span class="t">ON HOLD</span><ul><li class="done">Spec</li><li>API endpoint</li><li>Docs</li></ul></div>
+        <div class="ticket"><b>#043 · TABLE 9</b><span class="t">86'D BUG</span><ul><li class="done">Repro</li><li class="done">Fix</li><li class="done">Ship</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="counter steel" aria-hidden="true"></div>
+  <div class="steam" style="left:18%" aria-hidden="true"></div>
+  <div class="steam" style="left:22%;animation-delay:1.3s" aria-hidden="true"></div>
+  <div class="steam" style="left:78%;animation-delay:.7s" aria-hidden="true"></div>
+</header>
+
+<section id="line" class="steel">
+  <div class="wrap">
+    <span class="label">The Brigade</span>
+    <h2>Every station has a job</h2>
+    <p class="sub">Like a classic kitchen brigade, each part of building software is a station. AI works at every station, but a human chef runs each one.</p>
+    <div class="stations">
+      <article class="station steel rivets">
+        <div class="head"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M14 4h6v6"></path></svg></div><div><small>Garde manger</small><h3>Prep station</h3></div></div>
+        <p>Requirements and planning. Wash, chop and measure the idea before anything hits the heat.</p>
+        <div class="ai">AI: drafts user stories, finds gaps and edge cases.</div>
+      </article>
+      <article class="station steel rivets">
+        <div class="head"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h10M7 14h6"></path></svg></div><div><small>Chef de cuisine</small><h3>Recipe station</h3></div></div>
+        <p>Architecture and design. The head chef decides the dish, the plating and how stations work together.</p>
+        <div class="ai">AI: proposes options and trade-offs; the chef decides.</div>
+      </article>
+      <article class="station steel rivets">
+        <div class="head"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3-2 4 0 7s4 2 2 6M8 21h8"></path></svg></div><div><small>Saucier · Grill</small><h3>Hot line</h3></div></div>
+        <p>Writing code. Where the real cooking happens, fast and under pressure.</p>
+        <div class="ai">AI: writes first drafts, boilerplate and refactors.</div>
+      </article>
+      <article class="station steel rivets">
+        <div class="head"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"></path></svg></div><div><small>Sous chef</small><h3>Tasting spoon</h3></div></div>
+        <p>Testing and code review. Nothing goes out without being tasted.</p>
+        <div class="ai">AI: writes tests, flags bugs and security smells.</div>
+      </article>
+      <article class="station steel rivets">
+        <div class="head"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></div><div><small>Expediter</small><h3>The pass</h3></div></div>
+        <p>Release and deployment. Plates are checked, wiped and sent out on time.</p>
+        <div class="ai">AI: writes release notes, watches pipelines.</div>
+      </article>
+      <article class="station steel rivets">
+        <div class="head"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"></path></svg></div><div><small>Plongeur</small><h3>Dish pit</h3></div></div>
+        <p>Maintenance. Clean as you go: fix bugs, update libraries, keep the kitchen spotless.</p>
+        <div class="ai">AI: summarises logs, suggests fixes, updates dependencies.</div>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section id="brigade">
-<h2>The kitchen brigade</h2>
-<p class="lead">Like a classic restaurant kitchen, everyone has a station.</p>
-<div class="grid">
-<div class="card"><div class="icon" aria-hidden="true">👨‍🍳</div><h3>Head chef (human)</h3><p>Sets the vision, approves the menu and has the final say on every dish.</p></div>
-<div class="card"><div class="icon" aria-hidden="true">🤖</div><h3>Sous-chef agents</h3><p>AI agents that plan, write code and coordinate the stations.</p></div>
-<div class="card"><div class="icon" aria-hidden="true">🔪</div><h3>Line cooks</h3><p>Specialised AI helpers for front end, back end, data and documentation.</p></div>
-<div class="card"><div class="icon" aria-hidden="true">🧪</div><h3>Tasters</h3><p>Automated tests, security checks and human reviewers who keep quality high.</p></div>
-</div>
+<section id="recipe" class="steel-dark">
+  <div class="wrap">
+    <span class="label">The Recipe</span>
+    <h2>From ticket to table</h2>
+    <p class="sub">Click a course to see how each step of a feature is cooked.</p>
+    <div class="tablist" role="tablist" aria-label="Recipe steps">
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">1 · Mise en place</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2 · Fire</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3 · Taste</button>
+      <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">4 · Plate</button>
+      <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">5 · Service</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+      <h3>Mise en place — everything in its place</h3>
+      <p>Before cooking, a chef lays out every ingredient. Before coding, the team agrees on what to build and why.</p>
+      <div class="grid">
+        <div><h4>Chef does</h4><ul><li>Talks to the guest (the user)</li><li>Writes the order: goals and limits</li><li>Sets what "done" means</li></ul></div>
+        <div><h4>AI preps</h4><ul><li>Turns notes into user stories</li><li>Lists edge cases and questions</li><li>Breaks work into small tickets</li></ul></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden="">
+      <h3>Fire — the cooking</h3>
+      <p>The ticket is called and the line starts cooking. AI handles the repetitive heat; humans handle the tricky sauces.</p>
+      <div class="grid">
+        <div><h4>Chef does</h4><ul><li>Writes the core, hard logic</li><li>Guides the AI with clear instructions</li><li>Keeps the style of the house</li></ul></div>
+        <div><h4>AI cooks</h4><ul><li>Drafts functions and screens</li><li>Writes boilerplate and wiring</li><li>Suggests refactors</li></ul></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden="">
+      <h3>Taste — check before it leaves</h3>
+      <p>Every good chef tastes. Every line of AI code is reviewed and tested by a person.</p>
+      <div class="grid">
+        <div><h4>Chef does</h4><ul><li>Reviews every change</li><li>Checks it does what the guest ordered</li><li>Sends it back if it's off</li></ul></div>
+        <div><h4>AI helps</h4><ul><li>Generates unit tests</li><li>Flags likely bugs and risky code</li><li>Explains unclear parts</li></ul></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden="">
+      <h3>Plate — make it presentable</h3>
+      <p>Presentation matters. Clean code, docs and a tidy release make the dish ready for the guest.</p>
+      <div class="grid">
+        <div><h4>Chef does</h4><ul><li>Approves the release</li><li>Checks the look and feel</li><li>Decides the timing</li></ul></div>
+        <div><h4>AI helps</h4><ul><li>Writes docs and release notes</li><li>Formats and cleans code</li><li>Prepares changelogs</li></ul></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden="">
+      <h3>Service — out to the dining room</h3>
+      <p>The dish goes out, and the kitchen listens to the guests. Feedback becomes the next ticket.</p>
+      <div class="grid">
+        <div><h4>Chef does</h4><ul><li>Listens to user feedback</li><li>Decides what to fix or improve</li><li>Keeps the kitchen clean</li></ul></div>
+        <div><h4>AI helps</h4><ul><li>Watches errors and logs</li><li>Sums up user feedback</li><li>Drafts the next tickets</li></ul></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="menu">
-<h2>The recipe: from order to plate</h2>
-<p class="lead">Choose a step to see what happens in the kitchen.</p>
-<div class="steps" role="tablist" aria-label="Kitchen steps">
-<button role="tab" aria-selected="true" data-i="0">1. Take the order</button>
-<button role="tab" aria-selected="false" data-i="1">2. Mise en place</button>
-<button role="tab" aria-selected="false" data-i="2">3. Cook</button>
-<button role="tab" aria-selected="false" data-i="3">4. Taste</button>
-<button role="tab" aria-selected="false" data-i="4">5. Plate &amp; serve</button>
-<button role="tab" aria-selected="false" data-i="5">6. Feedback</button>
-</div>
-<div class="card" id="stepDetail" role="tabpanel" aria-live="polite"></div>
+<section id="menu" class="steel">
+  <div class="wrap">
+    <span class="label">Tonight's Menu</span>
+    <h2>What the kitchen serves</h2>
+    <p class="sub">Each dish shows how much heat the AI brings to it.</p>
+    <div class="board">
+      <h3>— Starters —</h3>
+      <div class="item"><div><span class="n">Prototype Bruschetta</span><small>A quick clickable demo to test an idea</small></div><span class="dots"></span><span class="heat h3">AI HIGH</span></div>
+      <div class="item"><div><span class="n">Landing Page Tartare</span><small>Fresh marketing pages, served fast</small></div><span class="dots"></span><span class="heat h3">AI HIGH</span></div>
+      <h3>— Mains —</h3>
+      <div class="item"><div><span class="n">Web App Risotto</span><small>Full apps, stirred slowly with care</small></div><span class="dots"></span><span class="heat h2">AI MEDIUM</span></div>
+      <div class="item"><div><span class="n">API Steak Frites</span><small>Solid back-end services, cooked to spec</small></div><span class="dots"></span><span class="heat h2">AI MEDIUM</span></div>
+      <div class="item"><div><span class="n">Data Pipeline Ramen</span><small>Long-simmered data flows and reports</small></div><span class="dots"></span><span class="heat h2">AI MEDIUM</span></div>
+      <h3>— Chef's Specials —</h3>
+      <div class="item"><div><span class="n">Security Soufflé</span><small>Delicate. Human hands only near the oven</small></div><span class="dots"></span><span class="heat h1">AI LOW</span></div>
+      <div class="item"><div><span class="n">Architecture Tasting Menu</span><small>The big decisions, made by the head chef</small></div><span class="dots"></span><span class="heat h1">AI LOW</span></div>
+      <div class="legend"><span><span class="heat h3">AI HIGH</span> AI does most prep</span><span><span class="heat h2">AI MEDIUM</span> Shared cooking</span><span><span class="heat h1">AI LOW</span> Human-led</span></div>
+    </div>
+  </div>
 </section>
 
-<section id="compare">
-<h2>Kitchen vs factory</h2>
-<table>
-<thead><tr><th>Aspect</th><th>Software Factory</th><th>Software Kitchen</th></tr></thead>
-<tbody>
-<tr><td>Output</td><td>Identical, mass-produced</td><td>Tailored to each customer</td></tr>
-<tr><td>Role of people</td><td>Operate the machines</td><td>Lead, taste and decide</td></tr>
-<tr><td>Quality</td><td>Checked at the end of the line</td><td>Tasted at every step</td></tr>
-<tr><td>Change</td><td>Retooling is slow and costly</td><td>Adjust the recipe on the fly</td></tr>
-<tr><td>Feel</td><td>Efficient but rigid</td><td>Fast, creative and human</td></tr>
-</tbody>
-</table>
+<section id="expo" class="steel-dark">
+  <div class="wrap">
+    <span class="label">The Expo Check</span>
+    <h2>Nothing leaves without a check</h2>
+    <p class="sub">The expediter's checklist before any feature goes out. Tick them off.</p>
+    <div class="expo">
+      <div class="check"><h3>Taste</h3>
+        <label><input type="checkbox"> Does it do what was ordered?</label>
+        <label><input type="checkbox"> Tests pass</label>
+        <label><input type="checkbox"> A human reviewed the AI code</label></div>
+      <div class="check"><h3>Safety</h3>
+        <label><input type="checkbox"> No secrets in the code</label>
+        <label><input type="checkbox"> Inputs are checked</label>
+        <label><input type="checkbox"> Libraries are up to date</label></div>
+      <div class="check"><h3>Plating</h3>
+        <label><input type="checkbox"> Docs updated</label>
+        <label><input type="checkbox"> Release notes written</label>
+        <label><input type="checkbox"> Rollback plan ready</label></div>
+    </div>
+  </div>
 </section>
 
-<section id="faq">
-<h2>FAQ</h2>
-<details><summary>Does AI replace the chefs?</summary><p>No. AI handles prep and repetitive work so people can focus on taste, design and decisions.</p></details>
-<details><summary>Is it only for big teams?</summary><p>No. A single developer with a few AI helpers can run a small, busy kitchen.</p></details>
-<details><summary>How is quality kept?</summary><p>Through constant tasting: automated tests, code review and real user feedback at every step.</p></details>
-<details><summary>What are the "recipes"?</summary><p>Reusable prompts, templates, coding standards and workflows that the whole kitchen shares and improves.</p></details>
+<section id="rules" class="steel-dark" style="border-top:1px solid #444">
+  <div class="wrap">
+    <span class="label">House Rules</span>
+    <h2>How this kitchen runs</h2>
+    <p class="sub">Posted by the walk-in fridge, read by everyone.</p>
+    <div class="rules">
+      <div class="rule"><h3>Chef tastes everything</h3><p>AI cooks, people approve. No code ships unreviewed.</p></div>
+      <div class="rule"><h3>Clean as you go</h3><p>Small changes, tidy code, no mess left for the next shift.</p></div>
+      <div class="rule"><h3>Call it out</h3><p>"Behind!" "Hot!" Say when something is risky or unclear.</p></div>
+      <div class="rule"><h3>Fresh ingredients</h3><p>Good data and clear specs make good dishes.</p></div>
+      <div class="rule"><h3>Guests come first</h3><p>Build what users need, not what is fun to cook.</p></div>
+    </div>
+  </div>
 </section>
 
-<footer>🍳 AI Software Kitchen — software cooked with care.</footer>
+<footer class="steel"><b>AI Software Kitchen</b> · Cooked to order since today · Yes, chef!</footer>
 
 <script>
-const steps=[
-["🧾 Take the order","Talk with the customer, understand their needs and write clear requirements: the order ticket for the kitchen."],
-["🥕 Mise en place","AI sous-chefs break the order into tasks, gather the ingredients (libraries, data, designs) and plan each station."],
-["🔥 Cook","Line-cook agents write the code in parallel while the head chef steers the direction and makes the key calls."],
-["👅 Taste","Automated tests, security scans and human review check every component. Anything off goes back on the stove."],
-["🍽️ Plate & serve","The finished product is packaged, deployed and presented to users, looking as good as it works."],
-["💬 Feedback","Users tell the kitchen what they loved and what to change. The recipes are updated for the next service."]
-];
-const btns=document.querySelectorAll('.steps button');
-const detail=document.getElementById('stepDetail');
-function show(i){btns.forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));detail.innerHTML='<h3>'+steps[i][0]+'</h3><p>'+steps[i][1]+'</p>';}
-btns.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
-show(0);
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function select(t){
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  t.focus();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>select(t));
+  t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight')select(tabs[(i+1)%tabs.length]);
+    if(e.key==='ArrowLeft')select(tabs[(i-1+tabs.length)%tabs.length]);
+  });
+});
 </script>
 
 </body></html>
